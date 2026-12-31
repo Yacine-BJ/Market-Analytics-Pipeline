@@ -60,7 +60,6 @@ Open Jupyter at `localhost:8888`. In `ateliers/sparknotebook`, run `polygon_prod
 
 ## Limits
 
-- The Compose file uses `bitnami/kafka:latest`, which is no longer on Docker Hub, so Kafka needs another image before the stack will start.
 - Bars cover 5 minutes, so a 1-minute window normally holds a single bar per symbol.
 - Each request covers the last three days and results are appended, so the table can hold repeated windows.
 - The passwords in the Compose file are for local use only.
