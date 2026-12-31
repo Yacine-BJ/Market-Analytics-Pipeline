@@ -89,6 +89,7 @@ services:
       - ./spark_checkpoints:/tmp/checkpoint 
     environment:
       JUPYTER_ENABLE_LAB: "no"
+      POLYGON_API_KEY: ${POLYGON_API_KEY:-}
     depends_on:
       - kafka
     networks:

@@ -30,3 +30,6 @@ Dashboard (Grafana): Provides the user-facing interface for monitoring and analy
 <img width="1907" height="932" alt="Kafka" src="https://github.com/user-attachments/assets/4dbb37a4-f603-4fcd-a074-83e7c9263c4f" />
 <img width="1122" height="381" alt="Mysql" src="https://github.com/user-attachments/assets/583a4aac-fcde-481a-b8e0-c0c4f4422741" />
 <img width="1914" height="1005" alt="mini projet grafana" src="https://github.com/user-attachments/assets/a43c59c4-3e71-4c27-946b-1145c7ac9aba" />
+
+## Configuration
+Copy `.env.example` to `.env` and set `POLYGON_API_KEY` to your own Polygon.io key. Docker Compose passes it to the Spark container.

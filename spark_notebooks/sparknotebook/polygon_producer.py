@@ -1,3 +1,4 @@
+import os
 import requests
 from confluent_kafka import Producer
 import json
@@ -6,7 +7,7 @@ from datetime import datetime, timedelta
 import pytz
 
 BASE_URL = 'https://api.polygon.io'
-API_KEY = '8bM0j3ChLzoS3D8yzUG54Pb82qQrv8EA' 
+API_KEY = os.environ.get('POLYGON_API_KEY')
 SYMBOLS = ['AAPL', 'TSLA', 'GOOGL', 'MSFT', 'AMZN']
 KAFKA_TOPIC = "polygon"
 BOOTSTRAP_SERVERS = "kafka:9092"
@@ -30,6 +31,9 @@ def delivery_report(err, msg):
         print(f'Message delivered to {msg.topic()} [{msg.partition()}]')
 
 def main():
+    if not API_KEY:
+        raise SystemExit('Set POLYGON_API_KEY before running the producer (see .env.example).')
+
     producer = Producer({'bootstrap.servers': BOOTSTRAP_SERVERS})
     
     for _ in range(7):  # 7 appels toutes les 5 minutes
